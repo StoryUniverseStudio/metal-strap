@@ -135,6 +135,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.2.2:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **1.2.1:** adds asset.json, which lists the version and what this needs
 - **1.2.0:** now built from metal-sheet. Fixes nail holes that were missing from many Standard straps
 - **1.1.0:** rolled ends, taper and rows of holes. Existing straps look the same
