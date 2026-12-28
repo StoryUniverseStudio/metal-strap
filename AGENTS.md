@@ -1,6 +1,6 @@
 # Metal strap: notes for AI agents
 
-One adjustable metal strap that can be flat, L-shaped or U-shaped. It's made for Blender only, with geometry nodes. `README.md` explains every setting to people. This file covers what you need to use or change it.
+One adjustable metal strap that can be flat, L-shaped or U-shaped. It nests one `Metal sheet` node group, which makes the outline, holes and surface, and only adds the bends. It's made for Blender only, with geometry nodes. `README.md` explains every setting to people. This file covers what you need to use or change it.
 
 ## Files
 
@@ -43,14 +43,15 @@ for name, value in settings.items():
 - **Attributes:** `wear` for rubbed edges and `cavity` for rust pits, both on points.
 - **Length and arms** are measured on the inside, against the wood. To wrap a box, use the box's own outside sizes.
 - **A Rolled End 1** puts the middle of the eye at X = -Length / 2, and at Z = Pin width x 0.535 + Thickness. Arm 1 is ignored.
-- **Other repositories reuse this node group.** [Metal hinge](https://github.com/StoryUniverseStudio/metal-hinge) is built from it, so rebuild that after any change here.
+- **Other repositories reuse this node group.** [Metal hinge](https://github.com/StoryUniverseStudio/metal-hinge) and [Metal handle](https://github.com/StoryUniverseStudio/metal-handle) are built from it, so rebuild those after any change here.
 - **A corner iron** is a strap with one arm. Don't make a separate model for it.
 - **Holes** are always evenly spaced, in one or more rows. Rust pits only show at Hero, and Background has no holes.
 
 ## Change it
 
-1. Edit `source/metal_strap.py`, or the sizes in `source/build.py`. Don't edit the ready-made files by hand.
-2. Run this from the repository folder. It stops if any surface has gaps:
+0. Clone `metal-sheet` into a folder beside this one. The build script takes its node group from there. Change outlines, holes and surfaces there, not here.
+1. To change how it bends, edit `source/metal_strap.py`, or the sizes in `source/build.py`. Don't edit the ready-made files by hand.
+2. Run this from the repository folder. It stops if any surface has gaps, or if a hole goes missing at Standard:
    ```
    blender -b --factory-startup --python-exit-code 1 -P source/build.py
    ```

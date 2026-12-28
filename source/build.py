@@ -3,6 +3,7 @@
 Run from the repository folder:
     blender -b --factory-startup --python-exit-code 1 -P source/build.py
 
+It needs metal-sheet in folders beside this one, and reuses their node groups.
 Edit the shape in metal_strap.py, or the ready-made sizes below. Don't edit the ready-made files by hand.
 """
 import bpy, bmesh, os, sys
@@ -12,7 +13,7 @@ import metal_strap as model
 NAME = 'Metal strap'
 MATERIALS = {'Metal': ((.10, .10, .105), 1, .55)}   # socket: (base colour, metallic, roughness), plain placeholders only
 DEFAULT = dict(Holes_in_the_middle=4)
-ALL, LIGHT = ('Hero', 'Standard', 'Background'), ('Standard', 'Background')
+ALL = ('Hero', 'Standard', 'Background')
 READY_MADE = [   # name, settings, levels
     ('Leaf strap 300', dict(Length=0.3, Holes_in_the_middle=4, Hole_margin=0.055), ALL),
     ('Leaf strap 600', dict(Length=0.6, Width=0.04, Thickness=0.004, Tip_length=0.065, Holes_in_the_middle=6, Hole_margin=0.08), ALL),
@@ -26,6 +27,9 @@ READY_MADE = [   # name, settings, levels
 FILES = [(l, l, lambda n: True) for l in ALL]   # file suffix, level, which ready-made pieces
 
 
+SHAPES = {}   # name: how many holes and separate parts Hero has, so a hole can't go missing at Standard
+
+
 def fresh():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s = bpy.context.scene; s.unit_settings.system = 'METRIC'; s.unit_settings.length_unit = 'MILLIMETERS'; mats = {}
@@ -35,15 +39,25 @@ def fresh():
     return s, mats
 
 
+def parts():
+    found = []
+    for repo, name in (('metal-sheet', 'Metal sheet'),):
+        path = os.path.join(os.path.dirname(os.path.dirname(HERE)), repo, name + '.blend')
+        if not os.path.exists(path): sys.exit(f'Missing {name}.blend. Clone {repo} into a folder beside this one.')
+        with bpy.data.libraries.load(path, link=False) as (src, dst): dst.node_groups = [name]
+        dst.node_groups[0].asset_clear(); found.append(dst.node_groups[0])
+    return found
+
+
 def save(suffix=''):
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, f'{NAME}{suffix}.blend'), compress=True, relative_remap=True)
 
 
 sockets = lambda mats: {n.replace(' ', '_'): m for n, m in mats.items()}
-s, mats = fresh(); g = model.build(); g.asset_mark()
+s, mats = fresh(); g = model.build(*parts()); g.asset_mark()
 o = model.new(NAME, g, s.collection, Detail='Standard', **sockets(mats), **DEFAULT); o.asset_mark(); save()
 for suffix, level, wanted in FILES:
-    s, mats = fresh(); g = model.build(); col = bpy.data.collections.new(NAME + 's'); s.collection.children.link(col); y = 0
+    s, mats = fresh(); g = model.build(*parts()); col = bpy.data.collections.new(NAME + 's'); s.collection.children.link(col); y = 0
     for i, (n, settings, levels) in enumerate(READY_MADE):
         if level not in levels or not wanted(n): continue
         k = {'Seed': i + 1, **settings}; o = model.new(n, g, col, Detail=level, **sockets(mats), **k); bpy.context.view_layer.update()
@@ -55,5 +69,7 @@ for suffix, level, wanted in FILES:
         o.location = (0, y, k.get('Arm_2', 0)); y += max(o.dimensions.y, .02) + .03; o.asset_mark()
         print('BAKED', level, n, len(me.polygons), 'faces', [round(v * 1000, 1) for v in o.dimensions], 'mm, gaps', gaps, f'volume {vol:.2f} cm3', 'INVALID' if me.validate() else 'ok')
         if gaps or vol <= 0: sys.exit(f'{n} is not a closed surface')
+        count = len(me.vertices) - len(me.edges) + len(me.polygons)
+        if level != 'Background' and SHAPES.setdefault(n, count) != count: sys.exit(f'{n} has a different number of holes at {level}')
     for x in list(bpy.data.node_groups): bpy.data.node_groups.remove(x)
     save(f' - {suffix}')

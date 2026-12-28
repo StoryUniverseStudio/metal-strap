@@ -7,6 +7,7 @@ One adjustable metal strap for Blender: flat, L-shaped or U-shaped. Use it for c
 - **Real geometry:** nail holes, bends, hammer marks, worn edges and rust pits are modelled, not painted on
 - **Three detail levels:** for 4K close-ups, normal shots and backgrounds
 - **Endless variations:** every Seed number gives a different strap
+- **Built from [Metal sheet](https://github.com/StoryUniverseStudio/metal-sheet):** a flat sheet, bent. It's included in the files, so there's nothing else to download
 - **CC0:** free for anything, with no credit needed
 
 ## Quick start
@@ -98,7 +99,7 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 
 ## Rebuilding it
 
-The scripts that make these files are in `source`. From this folder, run:
+The scripts are in `source`. They reuse the node group from [metal-sheet](https://github.com/StoryUniverseStudio/metal-sheet), so clone that into a folder beside this one first. Then, from this folder, run:
 
 ```
 blender -b --factory-startup --python-exit-code 1 -P source/build.py
@@ -134,6 +135,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.2.0:** now built from metal-sheet. Fixes nail holes that were missing from many Standard straps
 - **1.1.0:** rolled ends, taper and rows of holes. Existing straps look the same
 - **1.0.1:** build scripts and notes for AI agents
 - **1.0.0:** first version
