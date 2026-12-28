@@ -81,6 +81,16 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 - The UV map is called `UVMap`. One UV unit is 1 metre, and U runs along the strap.
 - Two point attributes, from 0 to 1, are there for your material to use: `wear` for rubbed edges and `cavity` for rust pits.
 
+## Rebuilding it
+
+The scripts that make these files are in `source`. From this folder, run:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P source/build.py
+```
+
+Notes for AI agents are in [AGENTS.md](AGENTS.md).
+
 ## Textures
 
 None are included. The pictures use [Forged iron](https://github.com/StoryUniverseStudio/forged-iron) and [Oak wood](https://github.com/StoryUniverseStudio/wood-oak), made from the textures below with their colours adjusted. The block is a [Wooden board](https://github.com/StoryUniverseStudio/wooden-board).
@@ -109,4 +119,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.0.1:** build scripts and notes for AI agents
 - **1.0.0:** first version
