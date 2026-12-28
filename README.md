@@ -26,10 +26,13 @@ The strap sits on the surface at Z = 0, and its arms fold down over the edges. T
 | Arm 1, Arm 2 | Length past each bend. 0 for no bend |
 | Angle 1, Angle 2 | How far each arm bends, up to 135° |
 | Bend radius | The inside of the bend |
-| End 1, End 2 | Square, Rounded, Pointed or Leaf |
+| Taper | How much narrower it gets towards End 2 |
+| End 1, End 2 | Square, Rounded, Pointed or Leaf. End 1 can also be Rolled |
 | Tip length | The size of pointed and leaf ends |
 | Holes in the middle, Holes per arm | How many nail holes, evenly spaced |
+| Hole rows | Rows side by side, across the strap |
 | Hole size, Hole margin | Diameter, and the distance from an end or bend to the first hole |
+| Pin width, Knuckles, Other half | For a Rolled end. See below |
 | Seed | A different strap for each number |
 | Unevenness | Wavy edges and thickness, from being forged by hand |
 | Hammer marks | Shallow, overlapping dents |
@@ -43,6 +46,17 @@ The strap sits on the surface at Z = 0, and its arms fold down over the edges. T
 ![Leaf, pointed, rounded and bent straps](images/shapes.jpg)
 
 ![A strap shaped to wrap over a box](images/box-strap.jpg)
+
+### Rolled ends
+
+![A strap with a rolled eye, a tapered strap with one knuckle, and a plate with two rows of holes](images/rolled-ends.jpg)
+
+Set End 1 to **Rolled** to curl it into an eye for a pin. Length is then measured from the middle of the eye.
+
+- **Pin width** sets the size of the eye.
+- **Knuckles** splits the eye into loops, so two straps can share a pin. Turn on **Other half** for the second strap.
+
+[Metal hinge](https://github.com/StoryUniverseStudio/metal-hinge) uses this to make complete hinges.
 
 ### From machine-made to hand-forged
 
@@ -61,6 +75,7 @@ At the back, Unevenness, Hammer marks and Pitting are at 1. At the front, they'r
 | Corner strap 64 x 64 | 24 × 2.4 mm | Leaf |
 | Corner strap 150 x 150 | 35 × 4 mm | Leaf |
 | Box strap 280 x 190 | 28 × 3 mm | Leaf |
+| Eye strap 110 | 28 × 3 mm | Rolled and leaf |
 
 Names, sizes and origins match in every file, so you can swap one level for another. Nails aren't included.
 
@@ -119,5 +134,6 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** rolled ends, taper and rows of holes. Existing straps look the same
 - **1.0.1:** build scripts and notes for AI agents
 - **1.0.0:** first version

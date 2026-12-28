@@ -21,6 +21,7 @@ READY_MADE = [   # name, settings, levels
     ('Corner strap 64 x 64', dict(Length=0.064, Arm_2=0.064, Width=0.024, Thickness=0.0024, Edge_radius=0.0005, Tip_length=0.03, Holes_in_the_middle=1, Holes_per_arm=1), ALL),
     ('Corner strap 150 x 150', dict(Length=0.15, Arm_2=0.15, Width=0.035, Thickness=0.004, Bend_radius=0.002, Holes_in_the_middle=2, Holes_per_arm=2), ALL),
     ('Box strap 280 x 190', dict(Length=0.28, Arm_1=0.19, Arm_2=0.19, Holes_in_the_middle=2, Holes_per_arm=3, Hole_margin=0.05), ALL),
+    ('Eye strap 110', dict(Length=0.11, End_1='Rolled', Holes_in_the_middle=2, Hole_margin=0.05), ALL),
 ]
 FILES = [(l, l, lambda n: True) for l in ALL]   # file suffix, level, which ready-made pieces
 

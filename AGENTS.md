@@ -42,8 +42,10 @@ for name, value in settings.items():
 - **Detail levels:** Hero, Standard and Background share the same names, sizes and origins, so they can be swapped.
 - **Attributes:** `wear` for rubbed edges and `cavity` for rust pits, both on points.
 - **Length and arms** are measured on the inside, against the wood. To wrap a box, use the box's own outside sizes.
+- **A Rolled End 1** puts the middle of the eye at X = -Length / 2, and at Z = Pin width x 0.535 + Thickness. Arm 1 is ignored.
+- **Other repositories reuse this node group.** [Metal hinge](https://github.com/StoryUniverseStudio/metal-hinge) is built from it, so rebuild that after any change here.
 - **A corner iron** is a strap with one arm. Don't make a separate model for it.
-- **Holes** are always centred and evenly spaced. Rust pits only show at Hero, and Background has no holes.
+- **Holes** are always evenly spaced, in one or more rows. Rust pits only show at Hero, and Background has no holes.
 
 ## Change it
 
