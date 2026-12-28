@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.0.0/asset.schema.json",
+  "schema": 1,
+  "name": "metal-strap",
+  "title": "Metal strap",
+  "description": "One adjustable metal strap for Blender: flat, L-shaped or U-shaped.",
+  "version": "1.2.1",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/metal-strap",
+  "blender": {
+    "tested": "5.3"
+  },
+  "dependencies": {
+    "build": {
+      "StoryUniverseStudio/metal-sheet": "1.0.0"
+    }
+  }
+}
