@@ -1,27 +1,217 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.3.0/asset.schema.json",
   "schema": 1,
   "name": "metal-strap",
   "title": "Metal strap",
   "description": "One adjustable metal strap for Blender: flat, L-shaped or U-shaped.",
-  "version": "1.2.2",
+  "version": "1.3.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/metal-strap",
-  "tags": [
-    "chest",
-    "hardware",
-    "iron",
-    "metalwork",
-    "strap"
-  ],
+  "tags": ["chest", "hardware", "iron", "metalwork", "strap"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
-  "dependencies": {
-    "build": {
-      "StoryUniverseStudio/metal-sheet": "1.0.0"
-    }
+  "blender": {"tested": "5.3"},
+  "dependencies": {"open": {"StoryUniverseStudio/metal-sheet": "1.2.2"}, "build": {"StoryUniverseStudio/metal-sheet": "1.2.2"}},
+  "interface": {
+    "offers": [
+      {
+        "name": "Metal strap",
+        "kind": "node_group",
+        "file": "Metal strap.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {
+            "name": "Length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.3,
+            "min": 0.02,
+            "max": 5.0,
+            "description": "The middle section, measured along the face that touches the wood"
+          },
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.028, "min": 0.006, "max": 0.4},
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.003, "min": 0.0008, "max": 0.03},
+          {
+            "name": "Edge radius",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0006,
+            "min": 0.0001,
+            "max": 0.01,
+            "description": "How rounded the edges are"
+          },
+          {
+            "name": "Arm 1",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 3.0,
+            "description": "Length past the bend. 0 for no bend"
+          },
+          {"name": "Angle 1", "type": "number", "unit": "rad", "default": 1.5708, "min": 0.0, "max": 2.35619},
+          {
+            "name": "Arm 2",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 3.0,
+            "description": "Length past the bend. 0 for no bend"
+          },
+          {"name": "Angle 2", "type": "number", "unit": "rad", "default": 1.5708, "min": 0.0, "max": 2.35619},
+          {
+            "name": "Bend radius",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0015,
+            "min": 0.0002,
+            "max": 0.2,
+            "description": "On the inside of the bend"
+          },
+          {"name": "End 1", "type": "choice", "default": "Leaf", "choices": ["Square", "Rounded", "Pointed", "Leaf", "Rolled"]},
+          {"name": "End 2", "type": "choice", "default": "Leaf", "choices": ["Square", "Rounded", "Pointed", "Leaf", "Oval", "Shield"]},
+          {
+            "name": "Tip length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.045,
+            "min": 0.005,
+            "max": 0.5,
+            "description": "For pointed and leaf ends"
+          },
+          {"name": "Holes in the middle", "type": "integer", "default": 0, "min": 0, "max": 100},
+          {"name": "Holes per arm", "type": "integer", "default": 0, "min": 0, "max": 100},
+          {"name": "Hole size", "type": "number", "unit": "m", "default": 0.005, "min": 0.001, "max": 0.05, "description": "Diameter"},
+          {
+            "name": "Hole margin",
+            "type": "number",
+            "unit": "m",
+            "default": 0.03,
+            "min": 0.002,
+            "max": 0.5,
+            "description": "From an end or a bend to the first hole"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different strap for each number"},
+          {
+            "name": "Unevenness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Slightly wavy edges and thickness, from being forged by hand"
+          },
+          {
+            "name": "Hammer marks",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Shallow, overlapping dents"
+          },
+          {
+            "name": "Edge wear",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.4,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Rubbed, softened edges"
+          },
+          {
+            "name": "Pitting",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.3,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Small rust pits. Hero only"
+          },
+          {
+            "name": "Pin width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.005,
+            "min": 0.001,
+            "max": 0.05,
+            "description": "For a Rolled End 1, which curls into an eye. Length is then measured from the middle of the eye"
+          },
+          {
+            "name": "Knuckles",
+            "type": "integer",
+            "default": 1,
+            "min": 1,
+            "max": 25,
+            "description": "How many loops share the pin, counting both halves of a hinge"
+          },
+          {"name": "Other half", "type": "boolean", "default": false, "description": "Keeps the knuckles that the first half leaves out"},
+          {
+            "name": "Taper",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 0.9,
+            "description": "How much narrower it gets towards End 2"
+          },
+          {"name": "Hole rows", "type": "integer", "default": 1, "min": 1, "max": 20, "description": "Side by side, across the strap"}
+        ],
+        "slots": ["Metal"],
+        "attributes": ["UVMap", "cavity", "wear"]
+      },
+      {"name": "Metal strap", "kind": "object", "file": "Metal strap.blend"}
+    ],
+    "ready_made": [
+      {
+        "file": "Metal strap - Hero.blend",
+        "level": "Hero",
+        "items": [
+          {"name": "Box strap 280 x 190", "size": [0.2865, 0.0287, 0.1934]},
+          {"name": "Corner strap 150 x 150", "size": [0.1543, 0.0356, 0.1544]},
+          {"name": "Corner strap 64 x 64", "size": [0.0665, 0.0242, 0.0667]},
+          {"name": "Eye strap 110", "size": [0.1157, 0.0282, 0.0115]},
+          {"name": "Leaf strap 300", "size": [0.3, 0.0286, 0.0034]},
+          {"name": "Leaf strap 600", "size": [0.6, 0.0411, 0.0045]},
+          {"name": "Plain strap 300", "size": [0.3, 0.0283, 0.0034]},
+          {"name": "Rounded strap 150", "size": [0.15, 0.0285, 0.0033]}
+        ]
+      },
+      {
+        "file": "Metal strap - Standard.blend",
+        "level": "Standard",
+        "items": [
+          {"name": "Box strap 280 x 190", "size": [0.2864, 0.0287, 0.1934]},
+          {"name": "Corner strap 150 x 150", "size": [0.1543, 0.0356, 0.1544]},
+          {"name": "Corner strap 64 x 64", "size": [0.0665, 0.0241, 0.0666]},
+          {"name": "Eye strap 110", "size": [0.1156, 0.0282, 0.0115]},
+          {"name": "Leaf strap 300", "size": [0.3, 0.0286, 0.0033]},
+          {"name": "Leaf strap 600", "size": [0.6, 0.0411, 0.0045]},
+          {"name": "Plain strap 300", "size": [0.3, 0.0283, 0.0034]},
+          {"name": "Rounded strap 150", "size": [0.15, 0.0285, 0.0032]}
+        ]
+      },
+      {
+        "file": "Metal strap - Background.blend",
+        "level": "Background",
+        "items": [
+          {"name": "Box strap 280 x 190", "size": [0.286, 0.028, 0.193]},
+          {"name": "Corner strap 150 x 150", "size": [0.154, 0.035, 0.154]},
+          {"name": "Corner strap 64 x 64", "size": [0.0664, 0.024, 0.0664]},
+          {"name": "Eye strap 110", "size": [0.1152, 0.0268, 0.0113]},
+          {"name": "Leaf strap 300", "size": [0.3, 0.0274, 0.003]},
+          {"name": "Leaf strap 600", "size": [0.6, 0.0392, 0.004]},
+          {"name": "Plain strap 300", "size": [0.3, 0.028, 0.003]},
+          {"name": "Rounded strap 150", "size": [0.15, 0.028, 0.003]}
+        ]
+      }
+    ]
   }
 }

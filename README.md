@@ -7,10 +7,18 @@ One adjustable metal strap for Blender: flat, L-shaped or U-shaped. Use it for c
 - **Real geometry:** nail holes, bends, hammer marks, worn edges and rust pits are modelled, not painted on
 - **Three detail levels:** for 4K close-ups, normal shots and backgrounds
 - **Endless variations:** every Seed number gives a different strap
-- **Built from [Metal sheet](https://github.com/StoryUniverseStudio/metal-sheet):** a flat sheet, bent. It's included in the files, so there's nothing else to download
+- **Built from [Metal sheet](https://github.com/StoryUniverseStudio/metal-sheet):** a flat sheet, bent. The adjustable file links to it, so it needs its folder beside this one. The ready-made files work on their own
 - **CC0:** free for anything, with no credit needed
 
 ## Quick start
+
+The adjustable file links to [Metal sheet](https://github.com/StoryUniverseStudio/metal-sheet). This gets everything, at the right versions:
+
+```
+git clone https://github.com/StoryUniverseStudio/asset-format
+git clone https://github.com/StoryUniverseStudio/metal-strap
+python3 asset-format/asset_tool.py fetch metal-strap
+```
 
 1. **For an adjustable strap,** open `Metal strap.blend`, or append the **Metal strap** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
 2. **For a ready-made strap,** append one from the Hero, Standard or Background file.
@@ -99,7 +107,7 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 
 ## Rebuilding it
 
-The scripts are in `source`. They reuse the node group from [metal-sheet](https://github.com/StoryUniverseStudio/metal-sheet), so clone that into a folder beside this one first. Then, from this folder, run:
+The scripts are in `source`. They link to the node group from [metal-sheet](https://github.com/StoryUniverseStudio/metal-sheet), so clone that into a folder beside this one first. Then, from this folder, run:
 
 ```
 blender -b --factory-startup --python-exit-code 1 -P source/build.py
@@ -135,6 +143,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.3.0:** the adjustable file links to its part instead of holding a copy, so it needs its folder beside it. The shapes and settings are the same
 - **1.2.2:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **1.2.1:** adds asset.json, which lists the version and what this needs
 - **1.2.0:** now built from metal-sheet. Fixes nail holes that were missing from many Standard straps

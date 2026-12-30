@@ -3,7 +3,7 @@
 Run from the repository folder:
     blender -b --factory-startup --python-exit-code 1 -P source/build.py
 
-It needs metal-sheet in folders beside this one, and reuses their node groups.
+It needs metal-sheet in folders beside this one, and links to their node groups.
 Edit the shape in metal_strap.py, or the ready-made sizes below. Don't edit the ready-made files by hand.
 """
 import bpy, bmesh, os, sys
@@ -44,8 +44,8 @@ def parts():
     for repo, name in (('metal-sheet', 'Metal sheet'),):
         path = os.path.join(os.path.dirname(os.path.dirname(HERE)), repo, name + '.blend')
         if not os.path.exists(path): sys.exit(f'Missing {name}.blend. Clone {repo} into a folder beside this one.')
-        with bpy.data.libraries.load(path, link=False) as (src, dst): dst.node_groups = [name]
-        dst.node_groups[0].asset_clear(); found.append(dst.node_groups[0])
+        with bpy.data.libraries.load(path, link=True) as (src, dst): dst.node_groups = [name]   # linked, so a part is only stored once
+        found.append(dst.node_groups[0])
     return found
 
 
@@ -71,5 +71,6 @@ for suffix, level, wanted in FILES:
         if gaps or vol <= 0: sys.exit(f'{n} is not a closed surface')
         count = len(me.vertices) - len(me.edges) + len(me.polygons)
         if level != 'Background' and SHAPES.setdefault(n, count) != count: sys.exit(f'{n} has a different number of holes at {level}')
-    for x in list(bpy.data.node_groups): bpy.data.node_groups.remove(x)
+    for x in [x for x in bpy.data.node_groups if not x.library]: bpy.data.node_groups.remove(x)
+    bpy.data.orphans_purge(do_recursive=True); [bpy.data.libraries.remove(x) for x in list(bpy.data.libraries) if not x.users_id]
     save(f' - {suffix}')
