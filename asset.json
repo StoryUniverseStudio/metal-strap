@@ -1,17 +1,86 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.3.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "metal-strap",
   "title": "Metal strap",
   "description": "One adjustable metal strap for Blender: flat, L-shaped or U-shaped.",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/metal-strap",
   "tags": ["chest", "hardware", "iron", "metalwork", "strap"],
   "thumbnail": "images/thumbnail.jpg",
   "blender": {"tested": "5.3"},
-  "dependencies": {"open": {"StoryUniverseStudio/metal-sheet": "1.2.2"}, "build": {"StoryUniverseStudio/metal-sheet": "1.2.2"}},
+  "dependencies": {"open": {"StoryUniverseStudio/metal-sheet": "1.3.0"}},
+  "presets": [
+    {
+      "id": "leaf-strap-300",
+      "name": "Leaf strap 300",
+      "offer": {"kind": "node_group", "name": "Metal strap"},
+      "settings": {"Seed": 1, "Length": 0.3, "Holes in the middle": 4, "Hole margin": 0.055}
+    },
+    {
+      "id": "leaf-strap-600",
+      "name": "Leaf strap 600",
+      "offer": {"kind": "node_group", "name": "Metal strap"},
+      "settings": {"Seed": 2, "Length": 0.6, "Width": 0.04, "Thickness": 0.004, "Tip length": 0.065, "Holes in the middle": 6, "Hole margin": 0.08}
+    },
+    {
+      "id": "plain-strap-300",
+      "name": "Plain strap 300",
+      "offer": {"kind": "node_group", "name": "Metal strap"},
+      "settings": {"Seed": 3, "Length": 0.3, "End 1": "Square", "End 2": "Square", "Holes in the middle": 4}
+    },
+    {
+      "id": "rounded-strap-150",
+      "name": "Rounded strap 150",
+      "offer": {"kind": "node_group", "name": "Metal strap"},
+      "settings": {"Seed": 4, "Length": 0.15, "End 1": "Rounded", "End 2": "Rounded", "Holes in the middle": 2}
+    },
+    {
+      "id": "corner-strap-64-x-64",
+      "name": "Corner strap 64 x 64",
+      "offer": {"kind": "node_group", "name": "Metal strap"},
+      "settings": {
+        "Seed": 5,
+        "Length": 0.064,
+        "Arm 2": 0.064,
+        "Width": 0.024,
+        "Thickness": 0.0024,
+        "Edge radius": 0.0005,
+        "Tip length": 0.03,
+        "Holes in the middle": 1,
+        "Holes per arm": 1
+      }
+    },
+    {
+      "id": "corner-strap-150-x-150",
+      "name": "Corner strap 150 x 150",
+      "offer": {"kind": "node_group", "name": "Metal strap"},
+      "settings": {
+        "Seed": 6,
+        "Length": 0.15,
+        "Arm 2": 0.15,
+        "Width": 0.035,
+        "Thickness": 0.004,
+        "Bend radius": 0.002,
+        "Holes in the middle": 2,
+        "Holes per arm": 2
+      }
+    },
+    {
+      "id": "box-strap-280-x-190",
+      "name": "Box strap 280 x 190",
+      "offer": {"kind": "node_group", "name": "Metal strap"},
+      "settings": {"Seed": 7, "Length": 0.28, "Arm 1": 0.19, "Arm 2": 0.19, "Holes in the middle": 2, "Holes per arm": 3, "Hole margin": 0.05}
+    },
+    {
+      "id": "eye-strap-110",
+      "name": "Eye strap 110",
+      "offer": {"kind": "node_group", "name": "Metal strap"},
+      "settings": {"Seed": 8, "Length": 0.11, "End 1": "Rolled", "Holes in the middle": 2, "Hole margin": 0.05}
+    }
+  ],
   "interface": {
     "offers": [
       {
@@ -168,50 +237,6 @@
         "attributes": ["UVMap", "cavity", "wear"]
       },
       {"name": "Metal strap", "kind": "object", "file": "Metal strap.blend"}
-    ],
-    "ready_made": [
-      {
-        "file": "Metal strap - Hero.blend",
-        "level": "Hero",
-        "items": [
-          {"name": "Box strap 280 x 190", "size": [0.2865, 0.0287, 0.1934]},
-          {"name": "Corner strap 150 x 150", "size": [0.1543, 0.0356, 0.1544]},
-          {"name": "Corner strap 64 x 64", "size": [0.0665, 0.0242, 0.0667]},
-          {"name": "Eye strap 110", "size": [0.1157, 0.0282, 0.0115]},
-          {"name": "Leaf strap 300", "size": [0.3, 0.0286, 0.0034]},
-          {"name": "Leaf strap 600", "size": [0.6, 0.0411, 0.0045]},
-          {"name": "Plain strap 300", "size": [0.3, 0.0283, 0.0034]},
-          {"name": "Rounded strap 150", "size": [0.15, 0.0285, 0.0033]}
-        ]
-      },
-      {
-        "file": "Metal strap - Standard.blend",
-        "level": "Standard",
-        "items": [
-          {"name": "Box strap 280 x 190", "size": [0.2864, 0.0287, 0.1934]},
-          {"name": "Corner strap 150 x 150", "size": [0.1543, 0.0356, 0.1544]},
-          {"name": "Corner strap 64 x 64", "size": [0.0665, 0.0241, 0.0666]},
-          {"name": "Eye strap 110", "size": [0.1156, 0.0282, 0.0115]},
-          {"name": "Leaf strap 300", "size": [0.3, 0.0286, 0.0033]},
-          {"name": "Leaf strap 600", "size": [0.6, 0.0411, 0.0045]},
-          {"name": "Plain strap 300", "size": [0.3, 0.0283, 0.0034]},
-          {"name": "Rounded strap 150", "size": [0.15, 0.0285, 0.0032]}
-        ]
-      },
-      {
-        "file": "Metal strap - Background.blend",
-        "level": "Background",
-        "items": [
-          {"name": "Box strap 280 x 190", "size": [0.286, 0.028, 0.193]},
-          {"name": "Corner strap 150 x 150", "size": [0.154, 0.035, 0.154]},
-          {"name": "Corner strap 64 x 64", "size": [0.0664, 0.024, 0.0664]},
-          {"name": "Eye strap 110", "size": [0.1152, 0.0268, 0.0113]},
-          {"name": "Leaf strap 300", "size": [0.3, 0.0274, 0.003]},
-          {"name": "Leaf strap 600", "size": [0.6, 0.0392, 0.004]},
-          {"name": "Plain strap 300", "size": [0.3, 0.028, 0.003]},
-          {"name": "Rounded strap 150", "size": [0.15, 0.028, 0.003]}
-        ]
-      }
     ]
   }
 }

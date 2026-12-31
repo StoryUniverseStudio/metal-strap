@@ -7,7 +7,7 @@ One adjustable metal strap for Blender: flat, L-shaped or U-shaped. Use it for c
 - **Real geometry:** nail holes, bends, hammer marks, worn edges and rust pits are modelled, not painted on
 - **Three detail levels:** for 4K close-ups, normal shots and backgrounds
 - **Endless variations:** every Seed number gives a different strap
-- **Built from [Metal sheet](https://github.com/StoryUniverseStudio/metal-sheet):** a flat sheet, bent. The adjustable file links to it, so it needs its folder beside this one. The ready-made files work on their own
+- **Built from [Metal sheet](https://github.com/StoryUniverseStudio/metal-sheet):** a flat sheet, bent. The adjustable file links to it, so it needs its folder beside this one. The finished shapes work on their own
 - **CC0:** free for anything, with no credit needed
 
 ## Quick start
@@ -21,7 +21,7 @@ python3 asset-format/asset_tool.py fetch metal-strap
 ```
 
 1. **For an adjustable strap,** open `Metal strap.blend`, or append the **Metal strap** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
-2. **For a ready-made strap,** append one from the Hero, Standard or Background file.
+2. **For a common size,** use the settings under [Common sizes](#common-sizes).
 3. Replace the placeholder **Metal** material with [Forged iron](https://github.com/StoryUniverseStudio/forged-iron), which is what the pictures here show, or with your own.
 
 The strap sits on the surface at Z = 0, and its arms fold down over the edges. The origin is under the centre of the middle section. Made and tested in Blender 5.3. Older versions haven't been tested.
@@ -73,7 +73,13 @@ Set End 1 to **Rolled** to curl it into an eye for a pin. Length is then measure
 
 At the back, Unevenness, Hammer marks and Pitting are at 1. At the front, they're at 0.
 
-## Ready-made straps
+## Common sizes
+
+These are settings, not finished files. Each one is under `presets` in [asset.json](asset.json), so you can set the same numbers yourself, or have a finished shape made. For that you need [Asset format](https://github.com/StoryUniverseStudio/asset-format) in a folder beside this one:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "leaf-strap-300:Hero"
+```
 
 | Strap | Width × thickness | Ends |
 |---|---|---|
@@ -86,17 +92,17 @@ At the back, Unevenness, Hammer marks and Pitting are at 1. At the front, they'r
 | Box strap 280 x 190 | 28 × 3 mm | Leaf |
 | Eye strap 110 | 28 × 3 mm | Rolled and leaf |
 
-Names, sizes and origins match in every file, so you can swap one level for another. Nails aren't included.
+Names, sizes and origins match at every level, so you can swap one level for another. Nails aren't included.
 
 ## Detail levels
 
 ![Hero on the left, Standard in the middle, Background on the right](images/detail-levels.jpg)
 
-| Level | File | Faces on Leaf strap 300 | Shows |
-|---|---|---|---|
-| Hero | `Metal strap - Hero.blend` | About 26,000 | Everything |
-| Standard | `Metal strap - Standard.blend` | About 1,900 | Everything except rust pits |
-| Background | `Metal strap - Background.blend` | 30 | Shape only, with no holes |
+| Level | Faces on Leaf strap 300 | Shows |
+||---|---|---|
+| Hero | About 26,000 | Everything |
+| Standard | About 1,900 | Everything except rust pits |
+| Background | 30 | Shape only, with no holes |
 
 ![Close-up at Hero detail](images/close-up.jpg)
 
@@ -105,15 +111,11 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 - The UV map is called `UVMap`. One UV unit is 1 metre, and U runs along the strap.
 - Two point attributes, from 0 to 1, are there for your material to use: `wear` for rubbed edges and `cavity` for rust pits.
 
-## Rebuilding it
+## Changing the design
 
-The scripts are in `source`. They link to the node group from [metal-sheet](https://github.com/StoryUniverseStudio/metal-sheet), so clone that into a folder beside this one first. Then, from this folder, run:
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
-
-Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and needed repositories are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
+Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
 ## Textures
 
@@ -143,6 +145,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.4.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.3.0:** the adjustable file links to its part instead of holding a copy, so it needs its folder beside it. The shapes and settings are the same
 - **1.2.2:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **1.2.1:** adds asset.json, which lists the version and what this needs
